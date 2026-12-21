@@ -1,65 +1,38 @@
 ---
 name: centered-readme
-description: Format a README's header as a centered hero block (title, optional logo, tagline, badges, language links) following a common pattern for repos you own. Use when creating a new README from scratch, or asked to restyle/center an existing one.
+description: Create or restyle README files for your repositories with a centered header, official logos, and English and Korean navigation. Use for new project READMEs, header updates, or event and workshop READMEs.
 ---
 
 # Centered README header
 
-Repos you own (not forks of someone else's project) can share a common README
-header pattern: everything above the first real section is wrapped in a
-centered block; the rest of the document stays normally left-aligned.
+Center the title, one-sentence purpose, optional logos or badges, and language navigation. Keep the README body left-aligned. When the request covers only the header, preserve the body.
 
-## Template
+## Language defaults
+
+- For a new README pair, use English in `README.md` and Korean in `README-ko.md`. Follow the user's explicit language choice or the established repository convention when either differs.
+- Put **English** / [한국어](README-ko.md) in the English header and [English](README.md) / **한국어** in the Korean header. Add navigation when the linked edition exists.
+- Match headings by purpose and keep commands, version requirements, sketch paths, and checklist links consistent. Link to the corresponding setup guide where available. Label the language of any shared guide or record that has only one edition.
+
+## Header template
 
 ```markdown
 <div align="center">
 
 # <owner>/<repo>
 
-<!-- center logo, omit entirely if no single icon represents the project -->
-<img width="<150-250>" src="<logo-url>" alt="<Tech>" title="<Tech>"/>
+<One sentence about what readers can do here.>
 
-<One-line tagline/description>
-
-[![badge 1](...)](...)
-[![badge 2](...)](...)
-
-[English](<path>) / [한국어](<path>)
+**English** / [한국어](README-ko.md)
 
 </div>
-
-<intro paragraph, or a "found this useful? ⭐" call-to-action, or nothing —
-dive straight into the next heading>
 ```
 
-## Choosing what to include
+- Add a logo inside the centered block when it helps identify a tool, board, or manufacturer used in the project. Use an official asset and follow its usage guidelines. Give it meaningful alt text and link to the relevant official page. For two marks, display them side by side at a similar visual size, keeping each aspect ratio. If a board has no dedicated logo, use the manufacturer mark with alt text that names its role.
+- Prefer relative paths to permitted local copies of assets. An official stable URL is also suitable when local redistribution is restricted. Omit logos that have no relevant official asset.
+- Use badges that reflect the repository's actual workflow, release, license, or registry. Link only to destinations that exist.
 
-- **Logo** — one relevant tech/brand icon. Two related logos can be combined
-  with a "+" between them (for example a Helm + Hermes Agent pair for a chart of that agent).
-  Width 96-250px depending on the logo's aspect ratio. Skip it entirely rather
-  than inventing a placeholder icon for a project with no obvious single logo.
-  Prefer a `raw.githubusercontent.com` URL (pinned to a branch/path in a repo
-  you control) over linking to an external domain — a personal site/blog can
-  go down, get redesigned, or change its asset paths, silently breaking the
-  image; GitHub's raw content URL doesn't carry that dependency.
-- **Badges** — only ones that are actually true for this repo:
-  - CI/release workflow status: `https://github.com/<owner>/<repo>/actions/workflows/<file>.yaml/badge.svg`
-  - GitHub stars: `https://img.shields.io/github/stars/<owner>/<repo>?style=social`
-  - License: `https://img.shields.io/badge/License-<name>-yellow.svg` (only if a `LICENSE` file exists)
-  - Package registries (Artifact Hub, npm, PyPI, ...) via their own badge endpoints
-- **Language links** — only if the repo genuinely ships more than one
-  language's docs (e.g. `README.md` / `README-ko.md`).
-- **After the closing `</div>`** — either dive straight into the next heading
-  (`## Overview` / `## Summary`), or add a one-line
-  star-ask first.
+## Event and workshop READMEs
 
-## Steps
+Lead with the activity's purpose and what participants will do or observe. Provide a quick route to pre-session setup, hands-on steps, and the record of results. Keep longer setup and troubleshooting in `docs/` when useful, and link to a workshop log for checks, observations, and pending work. Use [the NU-40 DK example](references/nu40-dk-workshop.md) when drafting this layout.
 
-1. Identify the repo's real name, a 1-2 line tagline, and any logo/badges
-   that are genuinely applicable — don't add a badge for a workflow or
-   license that doesn't exist yet.
-2. Wrap that header in `<div align="center">...</div>` per the template.
-3. Leave the rest of the README's body left-aligned and unchanged — only the
-   header block is centered.
-4. Re-render/preview if possible (GitHub markdown preview, or `make docs` if
-   the README is templated) before considering it done.
+Before finishing, check both language switches, local paths, section anchors, badge targets, and logo references. Preview the centered header when practical.
